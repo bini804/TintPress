@@ -1,5 +1,7 @@
 # TintPress
 
+![Engine](https://img.shields.io/badge/JavaScript-Browser-126459) · [Run from a terminal](#run-from-a-terminal) · [Animated walkthrough](#local-walkthrough)
+
 Designers creating small web graphics can compare colour limits, inspect dithering artefacts and export a real indexed PNG that fits a byte budget.
 
 ![Sunset illustration with an original and eight-colour split view, palette swatches and a 229.1 KiB output size](./preview.png)
@@ -30,3 +32,34 @@ The encoder packs 1, 2 or 4 bits per pixel into scanlines, writes an indexed col
 Run `node --test test.cjs` on Node 20+. The tests include an independent zlib inflate and pixel-index comparison with odd row widths and multiple blocks, an infeasible budget, alpha compositing, malformed dimensions and deterministic diffusion.
 
 The size percentage compares against uncompressed 24-bit RGB. Stored blocks keep the encoder simple but can produce larger files than a previously compressed input. Both 8 and 16 colours need four bits per pixel. Error is calculated per RGB channel and does not measure human perception. The app scales the decoded image to fit 1200 × 1000 and discards transparency, animation and embedded metadata. Input files are capped at 12 MiB. Very large images may still exhaust browser memory during initial decoding. Use trusted images.
+
+## Local walkthrough
+
+![Animated walkthrough of TintPress showing indexed png with synthetic data](./tour.gif)
+
+[Open the second screenshot](./example.png)
+
+### Run from a terminal
+
+Use Git and Python 3.10 or newer. Python serves the static files on your computer. The calculations run in your browser. On Windows you can replace `python` with `py`.
+
+```sh
+git clone https://github.com/bini804/TintPress.git
+cd TintPress
+python -m http.server 8180 --bind 127.0.0.1
+```
+
+Visit [localhost on port 8180](http://127.0.0.1:8180/). Stop the server with Ctrl+C. With Node.js 20 or newer, run the tests from the same folder.
+
+```sh
+node --test test.cjs
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["Source pixels"] --> B["Worker quantization"]
+    B --> C["Indexed PNG"]
+```
+
