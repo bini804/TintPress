@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TintPress</title><link rel="stylesheet" href="style.css">
+<header><strong><i></i>TintPress</strong><button id="demo">Use sample</button><label class="file">Import image<input type="file" accept="image/jpeg,image/png,image/webp" id="file"></label></header>
+<main><small>01 &nbsp; / &nbsp; IMAGE WORKSHOP</small><h1>Palette studio</h1>
+<div class="desk"><article><div class="row"><b>Original</b><span id="size"></span><b>Indexed PNG</b></div>
+<div id="frame"><canvas id="source"></canvas><img id="output" alt="Quantized image preview"><div id="divider"></div></div>
+<label class="compare">Compare images<input type="range" id="wipe" aria-label="Original image percentage" min="0" max="100" value="44"></label>
+<p id="status" role="status"></p></article>
+<aside><h2>Print settings</h2>
+<label>Maximum colours<select id="count"><option>2</option><option>4</option><option selected>8</option><option>16</option></select></label>
+<label><input id="dither" type="checkbox" checked> Floyd–Steinberg dithering</label>
+<button id="apply">Rebuild palette</button>
+<h2>Ink palette</h2><div id="inks"></div>
+<div id="results"></div>
+<button id="save" disabled>Save PNG</button><button id="palette" disabled>Save palette</button>
+</aside></div>
+<section id="optimizer"><div><h2>Fit a file budget</h2>
+<p>Compare four palettes and keep the lowest RGB error within your limit.</p></div>
+<label>Limit (KiB) <input id="budget" type="number" step="1" min="1" max="10000" value="130"></label>
+<button id="fit">Compare sizes</button><div id="trials" aria-live="polite"></div></section>
+<footer>Local processing · Large images are resized to fit 1200 × 1000. Transparency is flattened on white.</footer></main>
+<script src="app.js"></script></html>
